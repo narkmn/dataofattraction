@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useSession, signOut } from "next-auth/react";
 
 export default function Navbar() {
+  const { data: session } = useSession();
+  
   return (
     <motion.nav
       initial={{ opacity: 0, y: -10 }}
@@ -46,6 +49,23 @@ export default function Navbar() {
         >
           Connect
         </Link>
+
+        {/* AUTH BUTTON */}
+        {session ? (
+          <button
+            onClick={() => signOut()}
+            className="rounded-full border border-teal-400 px-5 py-2 text-xs uppercase tracking-widest text-teal-300 hover:bg-teal-400 hover:text-[#0B1220] transition"
+          >
+            Logout
+          </button>
+        ) : (
+          <Link
+            href="/login"
+            className="rounded-full border border-teal-400 px-5 py-2 text-xs uppercase tracking-widest text-teal-300 hover:bg-teal-400 hover:text-[#0B1220] transition"
+          >
+            Login
+          </Link>
+        )}
       </div>
     </motion.nav>
   );

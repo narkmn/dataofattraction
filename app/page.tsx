@@ -24,7 +24,7 @@ export default function HomePage() {
           transition={{ delay: 0.5, duration: 1 }}
           className="mt-6 text-xs uppercase tracking-[0.3em] text-gray-400"
         >
-          Spiritual Intelligence • Artificial Intelligence • Data Science
+          Artificial Intelligence • Data Science • Spiritual Intelligence
         </motion.p>
 
         <motion.p
@@ -57,16 +57,6 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-5xl gap-16 md:grid-cols-3 text-center">
           <div>
             <h3 className="text-xl font-semibold text-teal-300">
-              Spiritual Intelligence
-            </h3>
-            <p className="mt-4 text-gray-400">
-              Awareness, intention, and clarity — the unseen architecture behind
-              every meaningful system.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold text-teal-300">
               Artificial Intelligence
             </h3>
             <p className="mt-4 text-gray-400">
@@ -82,6 +72,16 @@ export default function HomePage() {
             <p className="mt-4 text-gray-400">
               Transforming complexity into insight through analysis, modeling,
               and visualization.
+            </p>
+          </div>
+          
+          <div>
+            <h3 className="text-xl font-semibold text-teal-300">
+              Spiritual Intelligence
+            </h3>
+            <p className="mt-4 text-gray-400">
+              Awareness, intention, and clarity — the unseen architecture behind
+              every meaningful system.
             </p>
           </div>
         </div>
