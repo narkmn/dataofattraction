@@ -1,13 +1,15 @@
 .body {
-  --cream: #f6ede4;
-  --plum: #3a1f2b;
-  --rose: #c98a97;
-  --rose-deep: #a85a6b;
-  --gold: #c9a15a;
-  --ink: #3a1f2b;
+  --bg-deep: #0b1220;
+  --card-bg: rgba(13, 24, 20, 0.55);
+  --card-border: rgba(52, 211, 153, 0.28);
+  --emerald: #34d399;
+  --emerald-deep: #10b981;
+  --emerald-dim: #059669;
+  --ink: #e7f6ee;
+  --muted: rgba(231, 246, 238, 0.55);
 
-  background: radial-gradient(circle at 20% 15%, rgba(201, 161, 90, 0.1), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(168, 90, 107, 0.14), transparent 50%), var(--cream);
+  background: radial-gradient(circle at 20% 15%, rgba(52, 211, 153, 0.12), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.14), transparent 50%), var(--bg-deep);
   font-family: 'Marcellus', serif;
   color: var(--ink);
   min-height: 100vh;
@@ -22,7 +24,7 @@
 .petal {
   position: fixed;
   top: -40px;
-  color: var(--rose-deep, #a85a6b);
+  color: var(--emerald-deep);
   opacity: 0.5;
   pointer-events: none;
   animation: fall linear infinite;
@@ -43,13 +45,13 @@
 }
 
 .card {
-  background: rgba(255, 252, 248, 0.86);
-  border: 1px solid rgba(168, 90, 107, 0.25);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
   border-radius: 4px;
   padding: 56px 44px;
   text-align: center;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 30px 60px -20px rgba(58, 31, 43, 0.25);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
   position: relative;
 }
 
@@ -57,7 +59,7 @@
   content: '';
   position: absolute;
   inset: 10px;
-  border: 1px solid rgba(201, 161, 90, 0.4);
+  border: 1px solid rgba(52, 211, 153, 0.22);
   pointer-events: none;
 }
 
@@ -66,7 +68,7 @@
   font-style: italic;
   font-size: 15px;
   letter-spacing: 0.14em;
-  color: var(--rose-deep);
+  color: var(--emerald);
   text-transform: uppercase;
   margin-bottom: 18px;
 }
@@ -77,11 +79,12 @@
   font-size: clamp(30px, 6vw, 42px);
   line-height: 1.25;
   margin-bottom: 36px;
+  color: var(--ink);
 }
 
 .name {
   font-style: italic;
-  color: var(--rose-deep);
+  color: var(--emerald);
 }
 
 .buttons {
@@ -105,21 +108,22 @@
 }
 
 .yesBtn {
-  background: var(--rose-deep);
-  color: var(--cream);
+  background: var(--emerald-deep);
+  color: #06251b;
   padding: 16px 36px;
-  box-shadow: 0 10px 24px -8px rgba(168, 90, 107, 0.6);
+  box-shadow: 0 10px 24px -8px rgba(16, 185, 129, 0.55);
   transition: all 0.25s ease;
 }
 
 .yesBtn:hover {
   transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(16, 185, 129, 0.65);
 }
 
 .noBtn {
   background: transparent;
-  color: var(--plum);
-  border: 1px solid rgba(58, 31, 43, 0.35);
+  color: var(--ink);
+  border: 1px solid rgba(231, 246, 238, 0.3);
   padding: 16px 34px;
   position: relative;
 }
@@ -129,7 +133,7 @@
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
   font-size: 14px;
-  color: rgba(58, 31, 43, 0.5);
+  color: var(--muted);
 }
 
 .field {
@@ -142,7 +146,7 @@
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
   font-size: 14px;
-  color: var(--rose-deep);
+  color: var(--emerald);
   margin-bottom: 6px;
 }
 
@@ -152,14 +156,18 @@
   font-family: 'Marcellus', serif;
   font-size: 16px;
   padding: 12px 14px;
-  border: 1px solid rgba(58, 31, 43, 0.25);
+  border: 1px solid rgba(231, 246, 238, 0.22);
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--ink);
 }
 
+.field input::placeholder {
+  color: rgba(231, 246, 238, 0.4);
+}
+
 .field input:focus {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--emerald);
   outline-offset: 1px;
 }
 
@@ -172,30 +180,31 @@
 
 .slot {
   padding: 12px 8px;
-  border: 1px solid rgba(58, 31, 43, 0.25);
+  border: 1px solid rgba(231, 246, 238, 0.22);
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
   cursor: pointer;
   font-size: 15px;
   transition: all 0.15s ease;
 }
 
 .slot:hover {
-  border-color: var(--rose-deep);
+  border-color: var(--emerald);
 }
 
 .slotSelected {
-  background: var(--rose-deep);
-  color: var(--cream);
-  border-color: var(--rose-deep);
+  background: var(--emerald-deep);
+  color: #06251b;
+  border-color: var(--emerald-deep);
 }
 
 .sendBtn {
   width: 100%;
-  background: var(--plum);
-  color: var(--cream);
+  background: var(--emerald);
+  color: #06251b;
   padding: 16px;
-  box-shadow: 0 10px 24px -8px rgba(58, 31, 43, 0.5);
+  box-shadow: 0 10px 24px -8px rgba(52, 211, 153, 0.5);
 }
 
 .sendBtn:hover {
@@ -203,7 +212,7 @@
 }
 
 .sendBtn:disabled {
-  opacity: 0.45;
+  opacity: 0.4;
   cursor: not-allowed;
   transform: none;
 }
@@ -214,14 +223,14 @@
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
   font-size: 14px;
-  color: rgba(58, 31, 43, 0.55);
+  color: var(--muted);
   cursor: pointer;
   text-decoration: underline;
 }
 
 .heart {
   font-size: 46px;
-  color: var(--rose-deep);
+  color: var(--emerald);
   margin-bottom: 18px;
   display: inline-block;
   animation: pulse 1.4s ease-in-out infinite;

@@ -3,11 +3,11 @@
 import { useState, useRef } from 'react';
 import styles from './propose.module.css';
 
-const PETAL_CHARS = ['❀', '✿', '♡'];
+const PETAL_CHARS = ['❀', '✿', '♥'];
 const SLOTS = ['Morning coffee', 'Afternoon walk', 'Dinner', 'Late night stars'];
 
 // ⚠️ Replace with the real recipient's email address
-const RECIPIENT_EMAIL = 'narkmn@gmail.com';
+const RECIPIENT_EMAIL = 'your.email@example.com';
 
 export default function ProposePage() {
   const [screen, setScreen] = useState('ask'); // 'ask' | 'calendar' | 'sent'
